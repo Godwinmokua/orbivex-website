@@ -1,0 +1,21 @@
+{
+  "name": "ORBIVEX TECHNOLOGIES",
+  "short_name": "ORBIVEX",
+  "description": "Engineering Tomorrow. Transforming Today. Enterprise Software, IT Infrastructure, Cybersecurity, Cloud, AI & Automation.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B1220",
+  "theme_color": "#0B1220",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/images/orbivex-logo-dark.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
