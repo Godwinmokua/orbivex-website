@@ -51,6 +51,13 @@ export default function Contact() {
   const [submitting, setSubmitting] = useState(false);
   const [apiError, setApiError] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
+  const [autoReply, setAutoReply] = useState<{
+    reference_id: string;
+    email_status: string;
+    whatsapp_status: string;
+    reply_subject: string;
+    reply_preview: string;
+  } | null>(null);
 
   const validate = () => {
     const next: Record<string, string> = {};
@@ -74,6 +81,7 @@ export default function Contact() {
     e.preventDefault();
     setApiError('');
     setSuccessMsg('');
+    setAutoReply(null);
     if (!validate()) return;
 
     setSubmitting(true);
@@ -86,6 +94,7 @@ export default function Contact() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Failed to send your inquiry.');
       setSuccessMsg(data.message);
+      setAutoReply(data.auto_response || null);
       setForm({
         full_name: '',
         email: '',
@@ -124,12 +133,46 @@ export default function Contact() {
                 </p>
 
                 {successMsg && (
-                  <div className="mt-6 flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
-                    <div>
-                      <p className="font-semibold">Message Sent Successfully</p>
-                      <p className="mt-0.5 text-xs sm:text-sm">{successMsg}</p>
+                  <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50/80 p-5 text-sm text-emerald-900 space-y-3">
+                    <div className="flex items-start gap-3">
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+                      <div>
+                        <p className="font-semibold">
+                          Inquiry Logged & Automated Response Triggered
+                          {autoReply?.reference_id ? ` (${autoReply.reference_id})` : ''}
+                        </p>
+                        <p className="mt-0.5 text-xs sm:text-sm text-emerald-800">{successMsg}</p>
+                      </div>
                     </div>
+
+                    {autoReply && (
+                      <div className="rounded-xl border border-emerald-200/80 bg-white p-4 text-xs text-slate-700 space-y-2.5">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#2563EB]/10 px-2.5 py-1 font-semibold text-[#2563EB]">
+                            <Mail className="h-3.5 w-3.5" />
+                            SMTP Auto-Reply:{' '}
+                            {autoReply.email_status === 'sent'
+                              ? 'Sent'
+                              : 'Logged (Pending SMTP Credentials)'}
+                          </span>
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-1 font-semibold text-emerald-800">
+                            <MessageCircle className="h-3.5 w-3.5" />
+                            WhatsApp API:{' '}
+                            {autoReply.whatsapp_status === 'sent'
+                              ? 'Sent'
+                              : autoReply.whatsapp_status === 'skipped_no_phone'
+                                ? 'Add phone for WhatsApp reply'
+                                : 'Logged (Pending WhatsApp Token)'}
+                          </span>
+                        </div>
+                        <div className="border-t border-slate-100 pt-2.5">
+                          <p className="font-semibold text-[#0B1220]">{autoReply.reply_subject}</p>
+                          <p className="mt-1 whitespace-pre-line text-[11px] leading-relaxed text-[#64748B]">
+                            {autoReply.reply_preview}
+                          </p>
+                        </div>
+                      </div>
+                    )}
                   </div>
                 )}
 
@@ -189,7 +232,7 @@ export default function Contact() {
                         htmlFor="contact-phone"
                         className="block text-xs font-semibold uppercase tracking-wide text-[#0B1220]"
                       >
-                        Phone Number
+                        Phone / WhatsApp Number
                       </label>
                       <input
                         id="contact-phone"
@@ -199,6 +242,9 @@ export default function Contact() {
                         placeholder="+254 700 000 000"
                         className="mt-1.5 w-full rounded-lg border border-slate-300 px-4 py-3 text-sm text-[#0B1220] focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
                       />
+                      <p className="mt-1 text-[11px] text-[#64748B]">
+                        Include country code to receive automated WhatsApp confirmation.
+                      </p>
                     </div>
 
                     <div>

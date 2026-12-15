@@ -302,6 +302,9 @@ export default function Footer() {
             <Link to="/contact" className="hover:text-[#22D3EE] transition-colors">
               Security & Compliance
             </Link>
+            <Link to="/admin" className="font-semibold text-slate-300 hover:text-[#22D3EE] transition-colors">
+              Admin Portal
+            </Link>
           </div>
         </div>
       </div>

@@ -52,6 +52,12 @@ export default function QuoteModal() {
   const [submitting, setSubmitting] = useState(false);
   const [apiError, setApiError] = useState('');
   const [submittedMessage, setSubmittedMessage] = useState('');
+  const [autoReply, setAutoReply] = useState<{
+    reference_id: string;
+    email_status: string;
+    whatsapp_status: string;
+    reply_subject: string;
+  } | null>(null);
 
   useEffect(() => {
     if (isOpen) {
@@ -59,6 +65,7 @@ export default function QuoteModal() {
       setErrors({});
       setApiError('');
       setSubmittedMessage('');
+      setAutoReply(null);
     }
   }, [isOpen, defaultService]);
 
@@ -93,6 +100,7 @@ export default function QuoteModal() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Failed to submit quote request.');
       setSubmittedMessage(data.message);
+      setAutoReply(data.auto_response || null);
       setForm({
         full_name: '',
         email: '',
@@ -166,9 +174,37 @@ export default function QuoteModal() {
                   <h3 className="font-display text-2xl font-bold text-[#0B1220]">
                     Proposal Request Received
                   </h3>
+                  {autoReply?.reference_id && (
+                    <div className="inline-flex items-center rounded-full bg-[#F5F8FC] border border-slate-200 px-3.5 py-1 text-xs font-bold text-[#2563EB]">
+                      Reference ID: {autoReply.reference_id}
+                    </div>
+                  )}
                   <p className="mx-auto max-w-md text-sm text-[#64748B] leading-relaxed">
                     {submittedMessage}
                   </p>
+                  {autoReply && (
+                    <div className="mx-auto max-w-md rounded-xl border border-slate-200 bg-[#F5F8FC] p-3.5 text-xs text-slate-600 space-y-1">
+                      <p className="font-semibold text-[#0B1220]">{autoReply.reply_subject}</p>
+                      <p>
+                        SMTP Auto-Reply:{' '}
+                        <span className="font-semibold text-[#2563EB]">
+                          {autoReply.email_status === 'sent'
+                            ? 'Sent'
+                            : 'Logged (Configure SMTP in .env to dispatch live)'}
+                        </span>
+                      </p>
+                      <p>
+                        WhatsApp API:{' '}
+                        <span className="font-semibold text-emerald-700">
+                          {autoReply.whatsapp_status === 'sent'
+                            ? 'Sent'
+                            : autoReply.whatsapp_status === 'skipped_no_phone'
+                              ? 'Not sent (no phone provided)'
+                              : 'Logged (Configure WhatsApp API in .env to dispatch live)'}
+                        </span>
+                      </p>
+                    </div>
+                  )}
                   <button
                     type="button"
                     onClick={closeQuoteModal}

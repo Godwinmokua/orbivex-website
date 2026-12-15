@@ -1,4 +1,5 @@
 import supabase from './db-client.js';
+import { dispatchAutoResponses } from './_notifications.js';
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -46,9 +47,29 @@ export default async function handler(req, res) {
         .single();
 
       if (error) throw error;
+
+      const autoResponse = await dispatchAutoResponses({
+        sourceType: 'inquiry',
+        sourceId: data.id,
+        fullName: data.full_name,
+        email: data.email,
+        phone: data.phone,
+        companyName: data.company_name,
+        service: data.service_of_interest,
+        summaryText: data.message,
+      });
+
+      if (autoResponse.email_status === 'sent' || autoResponse.whatsapp_status === 'sent') {
+        await supabase
+          .from('inquiries')
+          .update({ status: 'auto_replied' })
+          .eq('id', data.id);
+      }
+
       return res.status(201).json({
-        message: 'Your inquiry has been received. An ORBIVEX advisor will respond within one business day.',
+        message: 'Your inquiry has been received and our automated confirmation has been triggered. An ORBIVEX advisor will follow up within one business day.',
         inquiry: data,
+        auto_response: autoResponse,
       });
     }
 

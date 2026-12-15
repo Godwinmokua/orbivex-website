@@ -1,4 +1,5 @@
 import supabase from './db-client.js';
+import { dispatchAutoResponses } from './_notifications.js';
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -57,9 +58,29 @@ export default async function handler(req, res) {
         .single();
 
       if (error) throw error;
+
+      const autoResponse = await dispatchAutoResponses({
+        sourceType: 'quote',
+        sourceId: data.id,
+        fullName: data.full_name,
+        email: data.email,
+        phone: data.phone,
+        companyName: data.company_name,
+        service: data.service_category,
+        summaryText: `${data.project_details} (Budget: ${data.budget_range}, Timeline: ${data.timeline})`,
+      });
+
+      if (autoResponse.email_status === 'sent' || autoResponse.whatsapp_status === 'sent') {
+        await supabase
+          .from('quote_requests')
+          .update({ status: 'auto_replied' })
+          .eq('id', data.id);
+      }
+
       return res.status(201).json({
-        message: 'Quote request submitted successfully. Our solutions architecture team will prepare an initial assessment.',
+        message: 'Quote request submitted successfully. An automated confirmation has been generated and our solutions architecture team will prepare an initial assessment.',
         quote: data,
+        auto_response: autoResponse,
       });
     }
 
