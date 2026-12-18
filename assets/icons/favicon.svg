@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Orbivex Technologies">
+  <rect width="64" height="64" rx="14" fill="#06152E"/>
+  <path d="M44.5 16.5C39.8 12.2 33.2 10 26.5 11.2 16.2 13 8.8 22.5 9.7 33c.8 9.4 8.7 16.7 18.2 16.9 5.8.1 11.2-2.3 15-6.6"
+        fill="none" stroke="#1264F4" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M20 47L44 16" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M32 27L41 35" stroke="#1264F4" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="48" cy="14" r="5" fill="#1264F4"/>
+</svg>

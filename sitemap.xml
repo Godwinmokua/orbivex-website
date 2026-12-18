@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Orbivex Technologies – XML Sitemap
+  Instructions:
+  - Update <lastmod> to the real date the page content last changed (YYYY-MM-DD or full ISO 8601).
+  - Only list canonical URLs that return HTTP 200.
+  - Do not add #anchor fragments.
+  - Submit at https://search.google.com/search-console and https://www.bing.com/webmasters
+-->
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <!-- ==================== HOME ==================== -->
+  <url>
+    <loc>https://orbivextechnologies.co.ke/</loc>
+    <lastmod>2025-01-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://orbivextechnologies.co.ke/assets/icons/favicon.svg</image:loc>
+      <image:title>Orbivex Technologies – Innovate. Develop. Elevate.</image:title>
+      <image:caption>Orbivex Technologies logo – software, web, mobile and IT solutions in Kenya.</image:caption>
+    </image:image>
+  </url>
+
+  <!-- ==================== SERVICES ==================== -->
+  <url>
+    <loc>https://orbivextechnologies.co.ke/services.html</loc>
+    <lastmod>2025-01-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- ==================== CONTACT ==================== -->
+  <url>
+    <loc>https://orbivextechnologies.co.ke/contact.html</loc>
+    <lastmod>2025-01-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- ==================== ABOUT ==================== -->
+  <url>
+    <loc>https://orbivextechnologies.co.ke/about.html</loc>
+    <lastmod>2025-01-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- ==================== PORTFOLIO ==================== -->
+  <url>
+    <loc>https://orbivextechnologies.co.ke/portfolio.html</loc>
+    <lastmod>2025-01-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- ==================== BLOG ==================== -->
+  <url>
+    <loc>https://orbivextechnologies.co.ke/blog.html</loc>
+    <lastmod>2025-01-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+</urlset>

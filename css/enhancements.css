@@ -1,0 +1,705 @@
+/* ==========================================================================
+   Orbivex Technologies – Page Enhancements
+   Preloader, scroll progress bar, reveal animations, stats band, industries,
+   FAQ accordion, engagement models, capability cards, rich unified footer,
+   back-to-top control.
+   ========================================================================== */
+
+html {
+  scroll-padding-top: calc(var(--header-height) + 16px);
+}
+
+.service-detail-card {
+  scroll-margin-top: calc(var(--header-height) + 20px);
+}
+
+/* --------------------------------------------------------------------------
+   1. Loading Preloader
+   -------------------------------------------------------------------------- */
+
+html.is-loading,
+html.is-loading body {
+  overflow: hidden;
+}
+
+#preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(620px 320px at 50% 28%, rgba(18, 100, 244, 0.28), transparent 70%),
+    linear-gradient(160deg, #020817 0%, #06152E 68%, #071c3d 100%);
+  transition: opacity 0.55s ease, visibility 0.55s ease;
+}
+
+#preloader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader-inner {
+  text-align: center;
+  padding: 20px;
+}
+
+.preloader-orbit {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 20px;
+}
+
+.orbit-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 4px solid rgba(148, 163, 184, 0.16);
+  border-top-color: var(--electric);
+  border-right-color: #60a5fa;
+  animation: orbitSpin 1s linear infinite;
+}
+
+.orbit-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: var(--electric);
+  box-shadow: 0 0 20px rgba(18, 100, 244, 0.85);
+  animation: orbitPulse 1.5s ease-in-out infinite;
+}
+
+.preloader-brand {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+}
+
+.preloader-brand span {
+  color: #60a5fa;
+}
+
+.preloader-tag {
+  margin-top: 8px;
+  font-size: 0.72rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--secondary-text);
+}
+
+.preloader-bar {
+  width: 190px;
+  height: 3px;
+  margin: 18px auto 0;
+  background: rgba(148, 163, 184, 0.18);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.preloader-bar span {
+  display: block;
+  height: 100%;
+  width: 42%;
+  background: linear-gradient(90deg, var(--electric), #60a5fa);
+  border-radius: 999px;
+  animation: preloadSlide 1.15s ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------------------
+   2. Scroll Progress Bar
+   -------------------------------------------------------------------------- */
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  background: linear-gradient(90deg, var(--electric), #60a5fa);
+  z-index: 1200;
+  transition: width 0.08s linear;
+}
+
+/* --------------------------------------------------------------------------
+   3. Scroll Reveal Animations
+   -------------------------------------------------------------------------- */
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity, transform;
+}
+
+[data-reveal="left"] { transform: translateX(-28px); }
+[data-reveal="right"] { transform: translateX(28px); }
+[data-reveal="zoom"] { transform: scale(0.93); }
+[data-reveal="fade"] { transform: none; }
+
+[data-reveal].revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   4. Animated Stats Band
+   -------------------------------------------------------------------------- */
+
+.stats-band {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  padding: 42px 34px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #071c3d 0%, var(--navy) 55%, #0b2654 100%);
+  border: 1px solid rgba(96, 165, 250, 0.25);
+  box-shadow: var(--shadow-lg);
+}
+
+.stat-box {
+  position: relative;
+  text-align: center;
+}
+
+.stat-box + .stat-box::before {
+  content: '';
+  position: absolute;
+  left: -11px;
+  top: 12%;
+  height: 76%;
+  width: 1px;
+  background: rgba(148, 163, 184, 0.2);
+}
+
+.stat-box strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3.4vw, 2.45rem);
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.stat-box strong .stat-suffix {
+  color: #60a5fa;
+}
+
+.stat-box span {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.87rem;
+  color: var(--secondary-text);
+}
+
+/* --------------------------------------------------------------------------
+   5. Technology Pills
+   -------------------------------------------------------------------------- */
+
+.tech-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 26px;
+}
+
+.tech-pill {
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--navy);
+  box-shadow: var(--shadow-sm);
+}
+
+.section-dark .tech-pill {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(148, 163, 184, 0.24);
+  color: #e2e8f0;
+  box-shadow: none;
+}
+
+/* --------------------------------------------------------------------------
+   6. Industries We Serve
+   -------------------------------------------------------------------------- */
+
+.industry-card {
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  box-shadow: var(--shadow-sm);
+}
+
+.industry-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(18, 100, 244, 0.35);
+  box-shadow: var(--shadow-md);
+}
+
+.industry-card .icon-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  margin-bottom: 0;
+}
+
+.industry-card h3 {
+  font-size: 1.03rem;
+  margin-bottom: 4px;
+}
+
+.industry-card p {
+  font-size: 0.88rem;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   7. FAQ Accordion
+   -------------------------------------------------------------------------- */
+
+.faq-list {
+  max-width: 880px;
+  margin: 0 auto;
+  display: grid;
+  gap: 12px;
+}
+
+.faq-item {
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.faq-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-main);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--navy);
+  text-align: left;
+}
+
+.faq-question:hover {
+  color: var(--electric);
+}
+
+.faq-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(18, 100, 244, 0.1);
+  color: var(--electric);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.faq-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.faq-item.open .faq-icon {
+  transform: rotate(45deg);
+  background: var(--electric);
+  color: #ffffff;
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.faq-item.open .faq-answer {
+  max-height: 480px;
+}
+
+.faq-answer-inner {
+  padding: 0 20px 18px;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+/* --------------------------------------------------------------------------
+   8. Engagement Models & Capability Cards
+   -------------------------------------------------------------------------- */
+
+.model-card {
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 26px;
+  box-shadow: var(--shadow-sm);
+}
+
+.model-card h3 {
+  margin: 12px 0 8px;
+  font-size: 1.08rem;
+}
+
+.model-card p {
+  font-size: 0.92rem;
+}
+
+.model-card ul {
+  margin-top: 14px;
+}
+
+.model-card li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.model-card li svg {
+  width: 16px;
+  height: 16px;
+  color: var(--electric);
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.role-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: var(--radius-md);
+  padding: 22px;
+}
+
+.role-card h3 {
+  font-size: 1rem;
+  margin: 12px 0 6px;
+  color: #ffffff;
+}
+
+.role-card p {
+  font-size: 0.88rem;
+}
+
+/* Mini feature checklist */
+.check-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+  margin-top: 22px;
+}
+
+.check-grid li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 0.93rem;
+  color: var(--text-main);
+}
+
+.check-grid li svg {
+  width: 18px;
+  height: 18px;
+  color: var(--electric);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   9. Rich Unified Footer
+   -------------------------------------------------------------------------- */
+
+.rich-footer {
+  position: relative;
+  background:
+    radial-gradient(900px 380px at 8% 0%, rgba(18, 100, 244, 0.22), transparent 62%),
+    linear-gradient(180deg, #020817 0%, #06152E 100%);
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+  padding: 64px 0 0;
+  overflow: hidden;
+}
+
+.rich-footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 46px 46px;
+  pointer-events: none;
+}
+
+.rich-footer .container {
+  position: relative;
+  z-index: 1;
+}
+
+.footer-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 32px 34px;
+  margin-bottom: 52px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(18, 100, 244, 0.26), rgba(6, 21, 46, 0.55));
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  box-shadow: 0 24px 60px rgba(2, 8, 23, 0.45);
+}
+
+.footer-cta h3 {
+  color: #ffffff;
+  font-size: clamp(1.12rem, 2.2vw, 1.45rem);
+  max-width: 620px;
+  margin-top: 8px;
+}
+
+.footer-cta-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.footer-brand-col p {
+  margin-top: 14px;
+}
+
+.footer-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 18px;
+}
+
+.footer-badge {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(18, 100, 244, 0.14);
+  border: 1px solid rgba(96, 165, 250, 0.28);
+  color: #93c5fd;
+}
+
+.footer-social {
+  display: flex;
+  gap: 10px;
+}
+
+.footer-social a {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  color: #cbd5e1;
+}
+
+.footer-social a:hover {
+  background: var(--electric);
+  border-color: var(--electric);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.footer-social svg {
+  width: 18px;
+  height: 18px;
+}
+
+.footer-contact a {
+  color: var(--secondary-text);
+}
+
+.footer-contact a:hover {
+  color: #ffffff;
+}
+
+.footer-legal {
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  margin-top: 8px;
+  padding: 20px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 0.83rem;
+  color: var(--secondary-text);
+}
+
+.footer-legal a {
+  color: var(--secondary-text);
+}
+
+.footer-legal a:hover {
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   10. Back to Top Button
+   -------------------------------------------------------------------------- */
+
+.back-to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 92px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(6, 21, 46, 0.92);
+  border: 1px solid rgba(96, 165, 250, 0.4);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 998;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0.3s ease,
+    background-color 0.25s ease;
+}
+
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.back-to-top:hover {
+  background: var(--electric);
+}
+
+.back-to-top svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   11. Responsive Adjustments for New Components
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1080px) {
+  .role-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stats-band {
+    padding: 36px 26px;
+    gap: 18px;
+  }
+}
+
+@media (max-width: 920px) {
+  .footer-cta {
+    padding: 28px 26px;
+    margin-bottom: 42px;
+  }
+}
+
+@media (max-width: 680px) {
+  .stats-band {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 30px 20px;
+  }
+
+  .stat-box + .stat-box::before {
+    display: none;
+  }
+
+  .role-grid,
+  .check-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-cta-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .footer-cta-actions .btn {
+    width: 100%;
+  }
+
+  .back-to-top {
+    right: 16px;
+    bottom: 80px;
+    width: 42px;
+    height: 42px;
+  }
+
+  .faq-question {
+    font-size: 0.94rem;
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-band {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   12. Reduced Motion Fallback for Reveal
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .orbit-ring,
+  .orbit-dot,
+  .preloader-bar span {
+    animation: none !important;
+  }
+}
